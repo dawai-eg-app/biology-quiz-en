@@ -30,6 +30,11 @@ details{background:#fff;border:1px solid #cfd8e3;border-radius:10px;margin:8px 0
 <script src="img3c.js"></script>
 <script src="data_q_en_ch3.js"></script>
 <script src="ess_en_ch3.js"></script>
+<script src="img4a.js"></script>
+<script src="img4b.js"></script>
+<script src="img4c.js"></script>
+<script src="data_q_en_ch4.js"></script>
+<script src="ess_en_ch4.js"></script>
 <script src="https://dawai-eg-app.github.io/biology-quiz/tests123img1.js"></script>
 <script src="https://dawai-eg-app.github.io/biology-quiz/tests123img2.js"></script>
 <script src="https://dawai-eg-app.github.io/biology-quiz/tests123img3.js"></script>
@@ -42,10 +47,13 @@ for(var _i=0;_i<_src.length;_i++){IMGS[2000+_i]=_src[_i];}
 for(var _ia=0;_ia<IMG3A.length;_ia++){if(IMG3A[_ia])IMGS[4000+_ia]=IMG3A[_ia];}
 for(var _ib=0;_ib<IMG3B.length;_ib++){if(IMG3B[_ib])IMGS[4080+_ib]=IMG3B[_ib];}
 for(var _ic=0;_ic<IMG3C.length;_ic++){if(IMG3C[_ic])IMGS[4160+_ic]=IMG3C[_ic];}
+for(var _ja=0;_ja<IMG4A.length;_ja++){if(IMG4A[_ja])IMGS[4400+_ja]=IMG4A[_ja];}
+for(var _jb=0;_jb<IMG4B.length;_jb++){if(IMG4B[_jb])IMGS[4480+_jb]=IMG4B[_jb];}
+for(var _jc=0;_jc<IMG4C.length;_jc++){if(IMG4C[_jc])IMGS[4560+_jc]=IMG4C[_jc];}
 if(ESS.some(function(x){return Array.isArray(x)})){var _ef=[];ESS.forEach(function(x){_ef=_ef.concat(x)});ESS=_ef;}
 BANK.forEach(function(q){if(q.img!==undefined)q.img=IMGS[q.img]});
 ESS.forEach(function(q){if(q.img!==undefined)q.img=IMGS[q.img]});
-var CHAPT={1:{n:"Chapter 1: Support and movement",t:["","Support in plants","Movement in plants","Movement in the human (muscles)","Test on Chapter 1"]},2:{n:"Chapter 2: Hormonal coordination",t:["","Hormones in plants","The pituitary gland","The rest of the endocrine glands","Test on Chapter 2"]},3:{n:"Chapter 3: Reproduction",t:["","Methods of reproduction (asexual and sexual)","Reproduction continued (gametes, malaria, the fern)","Reproduction in flowering plants","Reproduction in man","Reproduction in man (continued)","Test on Chapter 3 (lessons 1-3)"]}};
+var CHAPT={1:{n:"Chapter 1: Support and movement",t:["","Support in plants","Movement in plants","Movement in the human (muscles)","Test on Chapter 1"]},2:{n:"Chapter 2: Hormonal coordination",t:["","Hormones in plants","The pituitary gland","The rest of the endocrine glands","Test on Chapter 2"]},3:{n:"Chapter 3: Reproduction",t:["","Methods of reproduction (asexual and sexual)","Reproduction continued (gametes, malaria, the fern)","Reproduction in flowering plants","Reproduction in man","Reproduction in man (continued)","Test on Chapter 3 (lessons 1-3)"]},4:{n:"Chapter 4: Immunity",t:["","Immunity in plants","The immune system in man (organs and antibodies)","The immune response","Test on Chapter 4"]}};
 var TYPES=[["all","All"],["tf","True / False"],["practice","Practice on the explanation"],["ext","Book questions"],["past","Past exams"],["test","Chapter tests"],["sample","Ministry guidance models"]];
 function tmatch(q,t){if(t=="all")return true;if(t=="tf")return q.type=="tf";return q.type==t}
 var LS="waha_en_ch1_v1",ST;
