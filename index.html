@@ -23,6 +23,8 @@ details{background:#fff;border:1px solid #cfd8e3;border-radius:10px;margin:8px 0
 </style>
 <script src="data_q_en_ch1.js"></script>
 <script src="ess_en_ch1.js"></script>
+<script src="data_q_en_ch2.js"></script>
+<script src="ess_en_ch2.js"></script>
 <script src="https://dawai-eg-app.github.io/biology-quiz/tests123img1.js"></script>
 <script src="https://dawai-eg-app.github.io/biology-quiz/tests123img2.js"></script>
 <script src="https://dawai-eg-app.github.io/biology-quiz/tests123img3.js"></script>
@@ -35,7 +37,7 @@ for(var _i=0;_i<_src.length;_i++){IMGS[2000+_i]=_src[_i];}
 if(Array.isArray(ESS[0])){var _ef=[];ESS.forEach(function(x){_ef=_ef.concat(x)});ESS=_ef;}
 BANK.forEach(function(q){if(q.img!==undefined)q.img=IMGS[q.img]});
 ESS.forEach(function(q){if(q.img!==undefined)q.img=IMGS[q.img]});
-var CHAPT={1:{n:"Chapter 1: Support and movement",t:["","Support in plants","Movement in plants","Movement in the human (muscles)","Test on Chapter 1"]}};
+var CHAPT={1:{n:"Chapter 1: Support and movement",t:["","Support in plants","Movement in plants","Movement in the human (muscles)","Test on Chapter 1"]},2:{n:"Chapter 2: Hormonal coordination",t:["","Hormones in plants","The pituitary gland","The rest of the endocrine glands","Test on Chapter 2"]}};
 var TYPES=[["all","All"],["tf","True / False"],["practice","Practice on the explanation"],["ext","Book questions"],["past","Past exams"],["test","Chapter tests"],["sample","Ministry guidance models"]];
 function tmatch(q,t){if(t=="all")return true;if(t=="tf")return q.type=="tf";return q.type==t}
 var LS="waha_en_ch1_v1",ST;
@@ -61,17 +63,18 @@ function pool(){return BANK.map(function(q,i){q.id=i;return q}).filter(function(
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 function qhtml(q){return '<div class="src">'+esc(q.src)+' | '+CHAPT[q.bk].n.split(": ")[0]+' | '+CHAPT[q.bk].t[q.ch]+'</div>'+(q.flag?'<div class="flag"><b>Check this one with your teacher:</b> '+esc(q.flag)+'</div>':'')+'<div class="stem">'+esc(q.stem)+'</div>'+(q.img?'<img class="fig" src="'+q.img+'" alt="">':'')}
 function filters(){var o='';
+ o+='<label>Chapter<select id="fb">';Object.keys(CHAPT).map(Number).sort(function(a,b){return a-b}).forEach(function(k){o+='<option value="'+k+'"'+(F.bk==k?' selected':'')+'>'+CHAPT[k].n+'</option>'});o+='</select></label>';
  o+='<label>Lesson<select id="ft"><option value="0">All lessons</option>';
- var ts=CHAPT[1].t;for(var i=1;i<ts.length;i++)o+='<option value="'+i+'"'+(F.topic==i?' selected':'')+'>'+ts[i]+'</option>';
+ var ts=CHAPT[F.bk].t;for(var i=1;i<ts.length;i++)o+='<option value="'+i+'"'+(F.topic==i?' selected':'')+'>'+ts[i]+'</option>';
  o+='</select></label>';
  o+='<label>Question type<select id="fy">';TYPES.forEach(function(t){o+='<option value="'+t[0]+'"'+(F.type==t[0]?' selected':'')+'>'+t[1]+'</option>'});o+='</select></label>';
  o+='<label class="chk"><input type="checkbox" id="ff"'+(F.figs?' checked':'')+'> Figure questions only</label>';
  o+='<label>Flagged questions<select id="fl"><option value="all"'+(F.flag=="all"?' selected':'')+'>Show with the rest</option><option value="no"'+(F.flag=="no"?' selected':'')+'>Hide them</option><option value="only"'+(F.flag=="only"?' selected':'')+'>Flagged only</option></select></label>';
  return o}
-function readF(){if(!$("ft"))return;F.topic=+$("ft").value;F.type=$("fy").value;F.figs=$("ff").checked;F.flag=$("fl").value}
+function readF(){if(!$("ft"))return;var nb=+($("fb")?$("fb").value:F.bk);if(nb!=F.bk){F.bk=nb;F.topic=0}if($("ft").value)F.topic=+$("ft").value;F.type=$("fy").value;F.figs=$("ff").checked;F.flag=$("fl").value}
 function home(){
  var p=pool(),nm=Object.keys(ST.mist).length;var d=ST.days[today()]||{a:0,c:0};
- var o='<h1>Wahat Al-Ahyaa - Biology</h1><p>'+BANK.length+' questions for Chapter 1 (Support and movement), with essay questions. Pick and start.</p>';
+ var o='<h1>Wahat Al-Ahyaa - Biology</h1><p>'+BANK.filter(function(q){return q.bk==F.bk}).length+' questions in '+CHAPT[F.bk].n+', with essay questions. Pick and start.</p>';
  o+='<div class="hud"><span>Days in a row: '+ST.streak+'</span><span>Today: '+d.a+' answered, '+d.c+' right'+(d.a?' ('+Math.round(100*d.c/d.a)+'%)':'')+'</span></div>';
  o+=filters();
  o+='<p>Matching questions: <b>'+p.length+'</b></p>';
@@ -80,14 +83,14 @@ function home(){
  o+='<label>Exam time in minutes<input type="number" id="fm" min="5" max="180" value="'+F.min+'"></label>';
  o+='<button class="btn" id="bt">Timed exam</button><button class="btn sec" id="ba">A4 paper test (print)</button>';
  o+='<br><button class="btn sec" id="bs">Statistics</button><button class="btn sec" id="be">Essay questions ('+ESS.length+')</button>';
- o+='<div class="note">Answers follow the key of the Exam Book 2027; the explanations are prepared by Noor and are not the official key. Any question marked "Check this one with your teacher" has a point that is not settled. Chapter 1 only for now; the other chapters are being translated.</div>';
+ o+='<div class="note">Answers follow the key of the Exam Book 2027; the explanations are prepared by Noor and are not the official key. Any question marked "Check this one with your teacher" has a point that is not settled. Chapters 1 and 2 are in English so far; the rest are being translated.</div>';
  $("app").innerHTML=o;
  $("bp").onclick=function(){readF();F.n=+$("fn").value||20;start(shuffle(pool()).slice(0,F.n),"practice")};
  $("bm").onclick=function(){var ids=Object.keys(ST.mist).map(Number);start(shuffle(ids.map(function(i){return BANK[i]})),"practice")};
  $("bt").onclick=function(){readF();F.n=+$("fn").value||20;F.min=+$("fm").value||30;start(shuffle(pool()).slice(0,F.n),"exam")};
  $("ba").onclick=function(){readF();F.n=+$("fn").value||20;paper(shuffle(pool()).slice(0,F.n))};
  $("bs").onclick=stats;$("be").onclick=essays;
- ["ft","fy","ff","fl"].forEach(function(id){$(id).onchange=function(){readF();home()}})}
+ ["fb","ft","fy","ff","fl"].forEach(function(id){$(id).onchange=function(){readF();home()}})}
 var S;var timer;
 function start(list,mode){if(!list.length){alert("No questions with these filters");return}
  clearInterval(timer);S={list:list,i:0,ok:0,mode:mode,ans:[],end:Date.now()+F.min*60000};
@@ -118,7 +121,7 @@ function finish(){clearInterval(timer);var ex=S.mode=="exam";var wrong=[];
 function stats(){var rows={};var tot={a:0,c:0};
  BANK.forEach(function(q,i){var r=ST.res[i];if(!r)return;var k=q.bk*10+q.ch;var t=rows[k]||(rows[k]={a:0,c:0});t.a+=r.a;t.c+=r.c;tot.a+=r.a;tot.c+=r.c});
  var o='<h1>Statistics</h1><div class="hud"><span>Days in a row: '+ST.streak+'</span><span>Overall accuracy: '+(tot.a?Math.round(100*tot.c/tot.a)+'%':'-')+'</span></div><table class="st"><tr><th>Lesson</th><th>Tries</th><th>Right</th><th>Accuracy</th></tr>';
- var ts=CHAPT[1].t;for(var t=1;t<ts.length;t++){var r=rows[10+t]||{a:0,c:0};o+='<tr><td>'+ts[t]+'</td><td>'+r.a+'</td><td>'+r.c+'</td><td>'+(r.a?Math.round(100*r.c/r.a)+'%':'-')+'</td></tr>'}
+ var ts=CHAPT[F.bk].t;for(var t=1;t<ts.length;t++){var r=rows[10+t]||{a:0,c:0};o+='<tr><td>'+ts[t]+'</td><td>'+r.a+'</td><td>'+r.c+'</td><td>'+(r.a?Math.round(100*r.c/r.a)+'%':'-')+'</td></tr>'}
  o+='</table><p>Mistakes still to review: '+Object.keys(ST.mist).length+'</p><button class="btn" id="hm">Back</button><button class="btn sec" id="rs">Clear all progress</button>';
  $("app").innerHTML=o;$("hm").onclick=home;$("rs").onclick=function(){if(confirm("Are you sure? All progress will be cleared.")){ST={res:{},mist:{},days:{},streak:0,last:""};save();home()}}}
 function essays(){var ety={};ESS.forEach(function(e){ety[e.type]=1});

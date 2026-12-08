@@ -1,6 +1,6 @@
 /* Wahaat Al-Ahyaa (English) - service worker */
-var CACHE='waha-en-v1';
-var LOCAL=['./','index.html','data_q_en_ch1.js','ess_en_ch1.js'];
+var CACHE='waha-en-v2';
+var LOCAL=['./','index.html','data_q_en_ch1.js','ess_en_ch1.js','data_q_en_ch2.js','ess_en_ch2.js'];
 var IMGROOT='https://dawai-eg-app.github.io/biology-quiz/';
 var IMGFILES=['tests123img1.js','tests123img2.js','tests123img3.js','tests123img4.js','tests123img5.js'];
 self.addEventListener('install',function(e){
