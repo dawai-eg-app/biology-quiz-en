@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#c2570c"><title>Wahat Al-Ahyaa - Biology (English)</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#f4f1ec;color:#222;font-size:18px;line-height:1.6}
+main{max-width:760px;margin:0 auto;padding:14px}h1{margin:.3em 0;color:#0b3d5c;font-size:27px}h2{color:#0b3d5c;font-size:21px}
+label{display:block;margin:8px 0;font-weight:700}select,input[type=number]{display:block;width:100%;font:inherit;padding:9px;margin-top:4px;border-radius:8px;border:1px solid #889;background:#fff}
+.chk{display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0}.chk input{width:22px;height:22px}
+button{font:inherit;cursor:pointer}.btn{background:#0b3d5c;color:#fff;border:0;border-radius:10px;padding:11px 18px;margin:6px 8px 6px 0}.btn.sec{background:#fff;color:#0b3d5c;border:1px solid #0b3d5c}.btn[disabled]{opacity:.35}
+.opt{display:flex;gap:10px;width:100%;text-align:left;background:#fff;border:2px solid #cdd;border-radius:10px;padding:10px 12px;margin:7px 0;color:#222}.opt .l{font-weight:700;color:#0b3d5c;min-width:1.5em}
+.opt.r{background:#dff3df;border-color:#2a7a2a}.opt.w{background:#fbdcdc;border-color:#b33}.opt.sel{border-color:#0b3d5c;background:#e6eef4}
+.fb{border-radius:10px;padding:10px 14px;margin:10px 0}.fb.r{background:#e8f6e8}.fb.w{background:#fdeaea}
+.bar{height:8px;background:#ddd;border-radius:4px;overflow:hidden}.bar div{height:100%;background:#0b3d5c}.src{color:#666;font-size:14px;margin:6px 0}
+.stem{font-size:20px;font-weight:700}.fig{max-width:100%;border:1px solid #ccd;border-radius:8px;background:#fff;margin:8px 0;display:block}
+.hud{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#fff;border-radius:10px;padding:6px 12px;margin:8px 0;font-size:16px;font-weight:700;color:#0b3d5c}
+.flag{background:#fff3c4;border:2px solid #e0b000;border-radius:8px;padding:6px 10px;margin:8px 0;font-size:16px}.flag b{color:#8a5a00}
+.note{background:#fff3c4;padding:10px;border-radius:8px;font-size:15px;margin-top:16px}
+table.st{border-collapse:collapse;width:100%;background:#fff}table.st td,table.st th{border:1px solid #cfd8e3;padding:6px;font-size:15px}
+details{background:#fff;border:1px solid #cfd8e3;border-radius:10px;margin:8px 0;padding:8px 12px}summary{font-weight:bold;cursor:pointer}
+.ans{background:#eef6ee;border-radius:8px;padding:8px 12px;margin-top:8px}
+.paper{background:#fff;padding:14px}.paper .q{margin:14px 0;page-break-inside:avoid}.paper .fig{max-height:260px}
+@media print{body{background:#fff;font-size:13px}.noprint{display:none}main{padding:0}.pb{page-break-before:always}}
+</style>
+<script src="data_q_en_ch1.js"></script>
+<script src="ess_en_ch1.js"></script>
+<script src="https://dawai-eg-app.github.io/biology-quiz/tests123img1.js"></script>
+<script src="https://dawai-eg-app.github.io/biology-quiz/tests123img2.js"></script>
+<script src="https://dawai-eg-app.github.io/biology-quiz/tests123img3.js"></script>
+<script src="https://dawai-eg-app.github.io/biology-quiz/tests123img4.js"></script>
+<script src="https://dawai-eg-app.github.io/biology-quiz/tests123img5.js"></script>
+</head><body><main id="app"></main>
+<script>
+var IMGS=[];var _src=TEST123IMG1.concat(TEST123IMG2,TEST123IMG3,TEST123IMG4,TEST123IMG5);
+for(var _i=0;_i<_src.length;_i++){IMGS[2000+_i]=_src[_i];}
+BANK.forEach(function(q){if(q.img!==undefined)q.img=IMGS[q.img]});
+ESS.forEach(function(q){if(q.img!==undefined)q.img=IMGS[q.img]});
+var CHAPT={1:{n:"Chapter 1: Support and movement",t:["","Support in plants","Movement in plants","Movement in the human (muscles)","Test on Chapter 1"]}};
+var TYPES=[["all","All"],["tf","True / False"],["practice","Practice on the explanation"],["ext","Book questions"],["past","Past exams"],["test","Chapter tests"],["sample","Ministry guidance models"]];
+function tmatch(q,t){if(t=="all")return true;if(t=="tf")return q.type=="tf";return q.type==t}
+var LS="waha_en_ch1_v1",ST;
+function load(){try{ST=JSON.parse(localStorage.getItem(LS))||{}}catch(e){ST={}}ST.res=ST.res||{};ST.mist=ST.mist||{};ST.days=ST.days||{};ST.streak=ST.streak||0;ST.last=ST.last||"";}
+function save(){try{localStorage.setItem(LS,JSON.stringify(ST))}catch(e){}}
+load();
+var LET=["A","B","C","D","E"];
+function lett(q,k){return q.type=="tf"?(k==0?"True":"False"):LET[k]}
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function today(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function yest(){var d=new Date(Date.now()-864e5);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function record(i,ok){var r=ST.res[i]||{a:0,c:0};r.a++;if(ok)r.c++;ST.res[i]=r;
+ if(ok)delete ST.mist[i];else ST.mist[i]=1;
+ var t=today();var d=ST.days[t]||{a:0,c:0};d.a++;if(ok)d.c++;ST.days[t]=d;
+ if(ST.last!==t){ST.streak=(ST.last===yest())?ST.streak+1:1;ST.last=t}
+ save()}
+var F={bk:1,topic:0,type:"all",figs:false,flag:"all",n:20,min:30};
+function pool(){return BANK.map(function(q,i){q.id=i;return q}).filter(function(q){
+ if(F.bk&&q.bk!=F.bk)return false;if(F.topic&&q.ch!=F.topic)return false;if(!tmatch(q,F.type))return false;
+ if(F.figs&&!q.img)return false;
+ if(F.flag=="only"&&!q.flag)return false;if(F.flag=="no"&&q.flag)return false;return true})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function qhtml(q){return '<div class="src">'+esc(q.src)+' | '+CHAPT[q.bk].n.split(": ")[0]+' | '+CHAPT[q.bk].t[q.ch]+'</div>'+(q.flag?'<div class="flag"><b>Check this one with your teacher:</b> '+esc(q.flag)+'</div>':'')+'<div class="stem">'+esc(q.stem)+'</div>'+(q.img?'<img class="fig" src="'+q.img+'" alt="">':'')}
+function filters(){var o='';
+ o+='<label>Lesson<select id="ft"><option value="0">All lessons</option>';
+ var ts=CHAPT[1].t;for(var i=1;i<ts.length;i++)o+='<option value="'+i+'"'+(F.topic==i?' selected':'')+'>'+ts[i]+'</option>';
+ o+='</select></label>';
+ o+='<label>Question type<select id="fy">';TYPES.forEach(function(t){o+='<option value="'+t[0]+'"'+(F.type==t[0]?' selected':'')+'>'+t[1]+'</option>'});o+='</select></label>';
+ o+='<label class="chk"><input type="checkbox" id="ff"'+(F.figs?' checked':'')+'> Figure questions only</label>';
+ o+='<label>Flagged questions<select id="fl"><option value="all"'+(F.flag=="all"?' selected':'')+'>Show with the rest</option><option value="no"'+(F.flag=="no"?' selected':'')+'>Hide them</option><option value="only"'+(F.flag=="only"?' selected':'')+'>Flagged only</option></select></label>';
+ return o}
+function readF(){if(!$("ft"))return;F.topic=+$("ft").value;F.type=$("fy").value;F.figs=$("ff").checked;F.flag=$("fl").value}
+function home(){
+ var p=pool(),nm=Object.keys(ST.mist).length;var d=ST.days[today()]||{a:0,c:0};
+ var o='<h1>Wahat Al-Ahyaa - Biology</h1><p>'+BANK.length+' questions for Chapter 1 (Support and movement), with essay questions. Pick and start.</p>';
+ o+='<div class="hud"><span>Days in a row: '+ST.streak+'</span><span>Today: '+d.a+' answered, '+d.c+' right'+(d.a?' ('+Math.round(100*d.c/d.a)+'%)':'')+'</span></div>';
+ o+=filters();
+ o+='<p>Matching questions: <b>'+p.length+'</b></p>';
+ o+='<label>Number of questions<input type="number" id="fn" min="1" max="100" value="'+F.n+'"></label>';
+ o+='<button class="btn" id="bp">Practice</button><button class="btn sec" id="bm"'+(nm?'':' disabled')+'>My mistakes ('+nm+')</button>';
+ o+='<label>Exam time in minutes<input type="number" id="fm" min="5" max="180" value="'+F.min+'"></label>';
+ o+='<button class="btn" id="bt">Timed exam</button><button class="btn sec" id="ba">A4 paper test (print)</button>';
+ o+='<br><button class="btn sec" id="bs">Statistics</button><button class="btn sec" id="be">Essay questions ('+ESS.length+')</button>';
+ o+='<div class="note">Answers follow the key of the Exam Book 2027; the explanations are prepared by Noor and are not the official key. Any question marked "Check this one with your teacher" has a point that is not settled. Chapter 1 only for now; the other chapters are being translated.</div>';
+ $("app").innerHTML=o;
+ $("bp").onclick=function(){readF();F.n=+$("fn").value||20;start(shuffle(pool()).slice(0,F.n),"practice")};
+ $("bm").onclick=function(){var ids=Object.keys(ST.mist).map(Number);start(shuffle(ids.map(function(i){return BANK[i]})),"practice")};
+ $("bt").onclick=function(){readF();F.n=+$("fn").value||20;F.min=+$("fm").value||30;start(shuffle(pool()).slice(0,F.n),"exam")};
+ $("ba").onclick=function(){readF();F.n=+$("fn").value||20;paper(shuffle(pool()).slice(0,F.n))};
+ $("bs").onclick=stats;$("be").onclick=essays;
+ ["ft","fy","ff","fl"].forEach(function(id){$(id).onchange=function(){readF();home()}})}
+var S;var timer;
+function start(list,mode){if(!list.length){alert("No questions with these filters");return}
+ clearInterval(timer);S={list:list,i:0,ok:0,mode:mode,ans:[],end:Date.now()+F.min*60000};
+ if(mode=="exam"){timer=setInterval(tick,1000)}show()}
+function tick(){var r=Math.max(0,S.end-Date.now());var e=$("tm");if(e)e.textContent=Math.floor(r/60000)+":"+("0"+Math.floor(r%60000/1000)).slice(-2);if(r<=0){clearInterval(timer);finish()}}
+function show(){var q=S.list[S.i];var ex=S.mode=="exam";
+ var o='<div class="hud"><span>Question '+(S.i+1)+' of '+S.list.length+'</span>'+(ex?'<span>Time left: <b id="tm"></b></span>':'<span>Right: '+S.ok+'</span>')+'</div><div class="bar"><div style="width:'+(100*S.i/S.list.length)+'%"></div></div>';
+ o+=qhtml(q);
+ q.opts.forEach(function(t,k){o+='<button class="opt" data-k="'+k+'"><span class="l">'+lett(q,k)+'</span><span>'+esc(t)+'</span></button>'});
+ o+='<div id="fb"></div><div><button class="btn" id="nx" disabled>'+(S.i+1<S.list.length?'Next':'Result')+'</button><button class="btn sec" id="qt">Exit</button></div>';
+ $("app").innerHTML=o;if(ex)tick();
+ var bs=document.querySelectorAll(".opt");
+ for(var j=0;j<bs.length;j++)bs[j].onclick=function(){pick(+this.getAttribute("data-k"))};
+ $("qt").onclick=function(){clearInterval(timer);home()};
+ $("nx").onclick=function(){S.i++;if(S.i<S.list.length)show();else finish()}}
+function pick(k){var q=S.list[S.i];var ex=S.mode=="exam";if(S.ans[S.i]!==undefined&&!ex)return;
+ S.ans[S.i]=k;var bs=document.querySelectorAll(".opt");
+ if(ex){for(var j=0;j<bs.length;j++)bs[j].className="opt"+(j==k?" sel":"");$("nx").disabled=false;return}
+ var ok=k==q.ans;if(ok)S.ok++;record(q.id,ok);
+ for(var j=0;j<bs.length;j++){if(j==q.ans)bs[j].className="opt r";else if(j==k)bs[j].className="opt w"}
+ $("fb").innerHTML='<div class="fb '+(ok?'r':'w')+'"><b>'+(ok?'Right.':'Wrong. The answer is: '+lett(q,q.ans))+'</b><p>'+esc(q.why||"")+'</p></div>';$("nx").disabled=false}
+function finish(){clearInterval(timer);var ex=S.mode=="exam";var wrong=[];
+ if(ex){S.ok=0;S.list.forEach(function(q,i){var ok=S.ans[i]===q.ans;if(ok)S.ok++;record(q.id,ok);if(!ok)wrong.push(i)})}
+ var pct=Math.round(100*S.ok/S.list.length);
+ var o='<h1>Result</h1><div class="hud"><span>'+S.ok+' of '+S.list.length+'</span><span>'+pct+'%</span></div>';
+ if(ex){o+='<h2>Review of mistakes and skipped questions</h2>';wrong.forEach(function(i){var q=S.list[i];o+='<div class="fb w">'+qhtml(q)+'<p>Your answer: '+(S.ans[i]===undefined?'skipped':lett(q,S.ans[i]))+' | Correct: <b>'+lett(q,q.ans)+' '+esc(q.opts[q.ans])+'</b></p><p>'+esc(q.why||"")+'</p></div>'})}
+ o+='<button class="btn" id="hm">Home</button>';$("app").innerHTML=o;$("hm").onclick=home}
+function stats(){var rows={};var tot={a:0,c:0};
+ BANK.forEach(function(q,i){var r=ST.res[i];if(!r)return;var k=q.bk*10+q.ch;var t=rows[k]||(rows[k]={a:0,c:0});t.a+=r.a;t.c+=r.c;tot.a+=r.a;tot.c+=r.c});
+ var o='<h1>Statistics</h1><div class="hud"><span>Days in a row: '+ST.streak+'</span><span>Overall accuracy: '+(tot.a?Math.round(100*tot.c/tot.a)+'%':'-')+'</span></div><table class="st"><tr><th>Lesson</th><th>Tries</th><th>Right</th><th>Accuracy</th></tr>';
+ var ts=CHAPT[1].t;for(var t=1;t<ts.length;t++){var r=rows[10+t]||{a:0,c:0};o+='<tr><td>'+ts[t]+'</td><td>'+r.a+'</td><td>'+r.c+'</td><td>'+(r.a?Math.round(100*r.c/r.a)+'%':'-')+'</td></tr>'}
+ o+='</table><p>Mistakes still to review: '+Object.keys(ST.mist).length+'</p><button class="btn" id="hm">Back</button><button class="btn sec" id="rs">Clear all progress</button>';
+ $("app").innerHTML=o;$("hm").onclick=home;$("rs").onclick=function(){if(confirm("Are you sure? All progress will be cleared.")){ST={res:{},mist:{},days:{},streak:0,last:""};save();home()}}}
+function essays(){var ety={};ESS.forEach(function(e){ety[e.type]=1});
+ var o='<h1>Essay questions</h1><p>Read the question and write your answer on paper first, then open the model answer and compare. The model answers are prepared by Noor and are not the official key.</p>';
+ o+='<label>Question type<select id="et"><option value="">All</option>';
+ Object.keys(ety).forEach(function(t){o+='<option value="'+esc(t)+'">'+esc(t)+'</option>'});
+ o+='</select></label><div id="elist"></div><button class="btn" id="hm">Back</button>';
+ $("app").innerHTML=o;
+ function draw(){var ty=$("et").value;var h='';var n=0;
+  ESS.forEach(function(e){if(ty&&e.type!=ty)return;n++;
+   h+='<details><summary>'+n+'. '+esc(e.q)+'</summary><div class="src">'+esc(e.src)+' | '+CHAPT[e.bk].n.split(": ")[0]+' | '+(CHAPT[e.bk].t[e.ch]||"")+'</div>'+(e.img?'<img class="fig" src="'+e.img+'" alt="">':'')+'<div class="ans">'+e.a+'</div></details>'});
+  $("elist").innerHTML=h||'<p>No questions with these filters.</p>'}
+ $("et").onchange=draw;$("hm").onclick=home;draw()}
+function paper(list){var o='<div class="noprint"><button class="btn" onclick="window.print()">Print</button><button class="btn sec" id="hm">Back</button><button class="btn sec" id="rr">New test</button></div><div class="paper"><h1>Biology test</h1><p>Name: ................ &nbsp; Mark: ........ / '+list.length+'</p>';
+ list.forEach(function(q,i){o+='<div class="q"><b>'+(i+1)+'.</b> '+esc(q.stem)+(q.img?'<img class="fig" src="'+q.img+'" alt="">':'')+'<div>'+q.opts.map(function(t,k){return lett(q,k)+') '+esc(t)}).join(' &nbsp; ')+'</div></div>'});
+ o+='<div class="pb"><h2>Answer sheet</h2><p>'+list.map(function(q,i){return (i+1)+'-'+lett(q,q.ans)}).join(' &nbsp; ')+'</p></div></div>';
+ $("app").innerHTML=o;$("hm").onclick=home;$("rr").onclick=function(){paper(shuffle(pool()).slice(0,F.n))}}
+home();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+</script></body></html>
