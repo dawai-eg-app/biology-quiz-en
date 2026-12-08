@@ -1,15 +1,26 @@
-/* Wahaat Al-Ahyaa (English) - service worker */
+/* Wahaat Al-Ahyaa (English) - service worker
+   Cache names are namespaced "waha-en-" so activating this worker never deletes the
+   Arabic app's offline cache on the same origin, and the Arabic worker never deletes this one. */
 var CACHE='waha-en-v7';
 var LOCAL=['./','index.html','data_q_en_ch1.js','ess_en_ch1.js','data_q_en_ch2.js','ess_en_ch2.js','img3a.js','img3b.js','img3c.js','data_q_en_ch3.js','ess_en_ch3.js','img4a.js','img4b.js','img4c.js','data_q_en_ch4.js','ess_en_ch4.js','img5a.js','img5b.js','img5c.js','data_q_en_ch5.js','ess_en_ch5.js'];
 var IMGROOT='https://dawai-eg-app.github.io/biology-quiz/';
 var IMGFILES=['tests123img1.js','tests123img2.js','tests123img3.js','tests123img4.js','tests123img5.js'];
+function warm(c,url){
+  return fetch(new Request(url,{cache:'reload',credentials:'same-origin'})).then(function(res){
+    if(!res||res.status!==200||res.redirected)return false;
+    return c.put(url,res.clone()).then(function(){return true}).catch(function(){return false});
+  }).catch(function(){return false});
+}
 self.addEventListener('install',function(e){
-  e.waitUntil(caches.open(CACHE).then(function(c){
-    return c.addAll(LOCAL).then(function(){return c.addAll(IMGFILES.map(function(f){return IMGROOT+f}))}).catch(function(){});
+  e.waitUntil(caches.open(CACHE).then(async function(c){
+    var urls=LOCAL.concat(IMGFILES.map(function(f){return IMGROOT+f}));
+    for(var i=0;i<urls.length;i++){await warm(c,urls[i])}
   }).then(function(){return self.skipWaiting()}));
 });
 self.addEventListener('activate',function(e){
-  e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){if(k!==CACHE)return caches.delete(k)}))}).then(function(){return self.clients.claim()}));
+  e.waitUntil(caches.keys().then(function(ks){
+    return Promise.all(ks.filter(function(k){return k!==CACHE&&k.indexOf('waha-en-')===0}).map(function(k){return caches.delete(k)}));
+  }).then(function(){return self.clients.claim()}));
 });
 self.addEventListener('fetch',function(e){
   if(e.request.method!=='GET')return;
