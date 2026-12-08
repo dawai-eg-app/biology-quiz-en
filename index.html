@@ -32,6 +32,7 @@ details{background:#fff;border:1px solid #cfd8e3;border-radius:10px;margin:8px 0
 <script>
 var IMGS=[];var _src=TEST123IMG1.concat(TEST123IMG2,TEST123IMG3,TEST123IMG4,TEST123IMG5);
 for(var _i=0;_i<_src.length;_i++){IMGS[2000+_i]=_src[_i];}
+if(Array.isArray(ESS[0])){var _ef=[];ESS.forEach(function(x){_ef=_ef.concat(x)});ESS=_ef;}
 BANK.forEach(function(q){if(q.img!==undefined)q.img=IMGS[q.img]});
 ESS.forEach(function(q){if(q.img!==undefined)q.img=IMGS[q.img]});
 var CHAPT={1:{n:"Chapter 1: Support and movement",t:["","Support in plants","Movement in plants","Movement in the human (muscles)","Test on Chapter 1"]}};
