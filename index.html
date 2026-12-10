@@ -194,5 +194,5 @@ function paper(list){var o='<div class="noprint"><button class="btn" onclick="wi
  o+='<div class="pb"><h2>Answer sheet</h2><p>'+list.map(function(q,i){return (i+1)+'-'+lett(q,q.ans)}).join(' &nbsp; ')+'</p></div></div>';
  $("app").innerHTML=o;$("hm").onclick=home;$("rr").onclick=function(){paper(shuffle(pool()).slice(0,F.n))}}
 home();
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+if("serviceWorker" in navigator){var _rl=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(_rl)return;_rl=1;location.reload()});navigator.serviceWorker.register("sw.js").then(function(r){try{r.update()}catch(e){}}).catch(function(){});}
 </script></body></html>
