@@ -112,7 +112,7 @@ function pool(){return BANK.map(function(q,i){q.id=i;return q}).filter(function(
  if(F.figs&&!q.img)return false;
  if(F.flag=="only"&&!q.flag)return false;if(F.flag=="no"&&q.flag)return false;return true})}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
-function qhtml(q){return '<div class="src">'+esc(q.src)+' | '+CHAPT[q.bk].n.split(": ")[0]+' | '+CHAPT[q.bk].t[q.ch]+'</div>'+(q.flag?'<div class="flag"><b>Check this one with your teacher:</b> '+esc(q.flag)+'</div>':'')+'<div class="stem">'+esc(q.stem)+'</div>'+(q.img?'<img class="fig" src="'+q.img+'" alt="">':'')}
+function qhtml(q){return '<div class="src">'+esc(q.src)+' | '+CHAPT[q.bk].n.split(": ")[0]+' | '+CHAPT[q.bk].t[q.ch]+'</div>'+(q.flag?'<div class="flag"><b>Check this one with your teacher:</b> '+esc(q.flag)+'</div>':'')+(q.fb?'<div class="flag"><b>'+esc(q.fb)+'</b></div>':'')+'<div class="stem">'+esc(q.stem)+'</div>'+(q.img?'<img class="fig" src="'+q.img+'" alt="">':'')}
 function unitLabel(k){if(k<=4)return 'Unit One: Structure & Function in Living Organisms';if(k<=6)return 'Unit Two: Molecular Biology';return 'Chapter Seven: standalone (no unit)'}
 function filters(){var o='';
  o+='<div class="unitline">'+unitLabel(F.bk)+'</div>';
