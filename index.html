@@ -174,20 +174,21 @@ function finish(){clearInterval(timer);var ex=S.mode=="exam";var wrong=[];
 function stats(){var rows={};var tot={a:0,c:0};
  BANK.forEach(function(q,i){var r=ST.res[i];if(!r)return;var k=q.bk*10+q.ch;var t=rows[k]||(rows[k]={a:0,c:0});t.a+=r.a;t.c+=r.c;tot.a+=r.a;tot.c+=r.c});
  var o='<h1>Statistics</h1><div class="hud"><span>Days in a row: '+ST.streak+'</span><span>Overall accuracy: '+(tot.a?Math.round(100*tot.c/tot.a)+'%':'-')+'</span></div><table class="st"><tr><th>Lesson</th><th>Tries</th><th>Right</th><th>Accuracy</th></tr>';
- var ts=CHAPT[F.bk].t;for(var t=1;t<ts.length;t++){var r=rows[10+t]||{a:0,c:0};o+='<tr><td>'+ts[t]+'</td><td>'+r.a+'</td><td>'+r.c+'</td><td>'+(r.a?Math.round(100*r.c/r.a)+'%':'-')+'</td></tr>'}
+ var _ck=Object.keys(CHAPT).map(Number).sort(function(a,b){return a-b});for(var _i=0;_i<_ck.length;_i++){var _b=_ck[_i];var ts=CHAPT[_b].t;for(var t=1;t<ts.length;t++){var r=rows[_b*10+t]||{a:0,c:0};o+='<tr><td>'+CHAPT[_b].n.split(": ")[0]+' | '+ts[t]+'</td><td>'+r.a+'</td><td>'+r.c+'</td><td>'+(r.a?Math.round(100*r.c/r.a)+'%':'-')+'</td></tr>'}}
  o+='</table><p>Mistakes still to review: '+Object.keys(ST.mist).length+'</p><button class="btn" id="hm">Back</button><button class="btn sec" id="rs">Clear all progress</button>';
  $("app").innerHTML=o;$("hm").onclick=home;$("rs").onclick=function(){if(confirm("Are you sure? All progress will be cleared.")){ST={res:{},mist:{},days:{},streak:0,last:""};save();home()}}}
 function essays(){var ety={};ESS.forEach(function(e){ety[e.type||"Essay"]=1;if(e.ty2)e.ty2.forEach(function(t){ety[t]=1})});
  var o='<h1>Essay questions</h1><p>Read the question and write your answer on paper first, then open the model answer and compare. The model answers are prepared by Noor and are not the official key.</p>';
+ o+='<label>Chapter<select id="eb"><option value="0">All chapters</option>';var _ks2=Object.keys(CHAPT).map(Number).sort(function(a,b){return a-b});for(var _j=0;_j<_ks2.length;_j++){o+='<option value="'+_ks2[_j]+'">'+CHAPT[_ks2[_j]].n+'</option>'}o+='</select></label>';
  o+='<label>Question type<select id="et"><option value="">All</option>';
  Object.keys(ety).forEach(function(t){o+='<option value="'+esc(t)+'">'+esc(t)+'</option>'});
  o+='</select></label><div id="elist"></div><button class="btn" id="hm">Back</button>';
  $("app").innerHTML=o;
- function draw(){var ty=$("et").value;var h='';var n=0;
-  ESS.forEach(function(e){var et=e.type||"Essay";if(ty&&et!=ty&&(!e.ty2||e.ty2.indexOf(ty)<0))return;n++;
+ function draw(){var ty=$("et").value;var bk=+($("eb")?$("eb").value:0);var h='';var n=0;
+  ESS.forEach(function(e){if(bk&&e.bk!=bk)return;var et=e.type||"Essay";if(ty&&et!=ty&&(!e.ty2||e.ty2.indexOf(ty)<0))return;n++;
    h+='<details><summary>'+n+'. '+esc(e.q)+'</summary><div class="src">'+esc(e.src)+' | '+CHAPT[e.bk].n.split(": ")[0]+' | '+(CHAPT[e.bk].t[e.ch]||"")+'</div>'+(e.img?'<img class="fig" src="'+e.img+'" alt="">':'')+'<div class="ans">'+e.a+'</div></details>'});
   $("elist").innerHTML=h||'<p>No questions with these filters.</p>'}
- $("et").onchange=draw;$("hm").onclick=home;draw()}
+ $("et").onchange=draw;if($("eb"))$("eb").onchange=draw;$("hm").onclick=home;draw()}
 function paper(list){var o='<div class="noprint"><button class="btn" onclick="window.print()">Print</button><button class="btn sec" id="hm">Back</button><button class="btn sec" id="rr">New test</button></div><div class="paper"><h1>Biology test</h1><p>Name: ................ &nbsp; Mark: ........ / '+list.length+'</p>';
  list.forEach(function(q,i){o+='<div class="q"><b>'+(i+1)+'.</b> '+esc(q.stem)+(q.img?'<img class="fig" src="'+q.img+'" alt="">':'')+'<div>'+q.opts.map(function(t,k){return lett(q,k)+') '+esc(t)}).join(' &nbsp; ')+'</div></div>'});
  o+='<div class="pb"><h2>Answer sheet</h2><p>'+list.map(function(q,i){return (i+1)+'-'+lett(q,q.ans)}).join(' &nbsp; ')+'</p></div></div>';

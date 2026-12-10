@@ -1,7 +1,7 @@
 /* Wahaat Al-Ahyaa (English) - service worker
    Cache names are namespaced "waha-en-" so activating this worker never deletes the
    Arabic app's offline cache on the same origin, and the Arabic worker never deletes this one. */
-var CACHE='waha-en-v13';
+var CACHE='waha-en-v14';
 var LOCAL=['./','index.html','data_q_en_ch1.js','ess_en_ch1.js','data_q_en_ch2.js','ess_en_ch2.js','img3a.js','img3b.js','img3c.js','data_q_en_ch3.js','ess_en_ch3.js','img4a.js','img4b.js','img4c.js','data_q_en_ch4.js','ess_en_ch4.js','img5a.js','img5b.js','img5c.js','data_q_en_ch5.js','ess_en_ch5.js','img6a.js','img6b.js','img6c.js','data_q_en_ch6.js','ess_en_ch6.js','img7a.js','img7b.js','img7c.js','img7d.js','data_q_en_ch7.js','ess_en_ch7.js'];
 var IMGROOT='https://dawai-eg-app.github.io/biology-quiz/';
 var IMGFILES=['tests123img1.js','tests123img2.js','tests123img3.js','tests123img4.js','tests123img5.js'];
